@@ -101,7 +101,11 @@ def layout(title, description, path, body, nav_key="", extra_head="", seo_title=
             {"@type": "Offer", "name": "Strategy consultation", "price": "295", "priceCurrency": "GBP", "url": SITE + "/services/#consultation"},
             {"@type": "Offer", "name": "Focused Review", "price": "795", "priceCurrency": "GBP", "url": SITE + "/services/#focused"},
             {"@type": "Offer", "name": "Paid Search Decision Review", "price": "1750", "priceCurrency": "GBP", "url": SITE + "/services/#review"},
-            {"@type": "Offer", "name": "Strategic advisory (monthly)", "price": "1500", "priceCurrency": "GBP", "url": SITE + "/services/#advisory"}]}}
+            {"@type": "Offer", "name": "Strategic advisory (monthly)", "price": "1500", "priceCurrency": "GBP", "url": SITE + "/services/#advisory"},
+            {"@type": "Offer", "name": "Expert session for PPC teams", "price": "295", "priceCurrency": "GBP", "url": SITE + "/ppc-teams/#expert-session"},
+            {"@type": "Offer", "name": "Strategy second opinion", "price": "795", "priceCurrency": "GBP", "url": SITE + "/ppc-teams/#second-opinion"},
+            {"@type": "Offer", "name": "Team workshop", "price": "1250", "priceCurrency": "GBP", "url": SITE + "/ppc-teams/#workshop"},
+            {"@type": "Offer", "name": "Team advisory (monthly)", "price": "2000", "priceCurrency": "GBP", "url": SITE + "/ppc-teams/#team-advisory"}]}}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "publisher": {"@id": SITE + "/#business"}}
     return f"""<!DOCTYPE html>
 <html lang="en-GB">

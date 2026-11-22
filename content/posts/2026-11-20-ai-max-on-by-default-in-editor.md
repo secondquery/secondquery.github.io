@@ -1,6 +1,6 @@
 ---
 title: AI Max is now on by default in Google Ads Editor. Decide before you post
-description: Google Ads Editor 2.14 switches on AI Max, text asset automation and Final URL expansion for new Search campaigns. Here's how to make that a decision rather than an accident.
+description: Google Ads Editor 2.14 switches on AI Max, text asset automation and Final URL expansion for new Search campaigns. How to make it a decision, not an accident.
 date: 2026-11-20
 tags: AI Max, Search, Automation
 query: ai max on by default google ads editor
@@ -8,6 +8,7 @@ sources:
   - [Google Ads Editor version 2.14 (Google Ads Editor Help)](https://support.google.com/google-ads/editor/answer/18835571)
   - [Unlock next-level performance with AI Max for Search campaigns (Google)](https://blog.google/products/ads-commerce/google-ai-max-for-search-campaigns/)
   - [AI Max explained (PPC Land)](https://ppc.land/ai-max/)
+seo_title: AI Max Is Now On by Default in Google Ads Editor | Second Query
 ---
 Google's release notes for Google Ads Editor 2.14 include one line that's easy to miss: AI Max, text asset automation and Final URL expansion are now activated by default when you create new Search campaigns.
 

@@ -1,6 +1,6 @@
 ---
 title: The "Learning" label now ends after seven days. The learning doesn't
-description: Google has rewritten its Smart Bidding learning guidance. The visible status now caps at seven days, but calibration can take around 50 conversions or three conversion cycles.
+description: Google's Smart Bidding learning status now caps at seven days, but calibration can still take around 50 conversions or three conversion cycles.
 date: 2026-11-20
 tags: Smart Bidding, Budgets
 query: smart bidding learning period how long
@@ -8,6 +8,7 @@ sources:
   - [Google Ads updates Smart Bidding learning doc with 7-day limit (Search Engine Roundtable, 21 October 2026)](https://www.seroundtable.com/google-ads-updates-smart-bidding-doc-42345.html)
   - [About Smart Bidding learning (Google Ads Help)](https://support.google.com/google-ads/answer/13020501)
   - [Learning phase explained (PPC Land)](https://ppc.land/learning-phase/)
+seo_title: Smart Bidding Learning Now Ends After 7 Days | Second Query
 ---
 In October, Google rewrote its help page on Smart Bidding learning. The old article was called "Duration of the learning period for campaigns and what affects it". It's now "About Smart Bidding learning", and the content changed with it.
 

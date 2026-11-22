@@ -220,6 +220,9 @@
       const v = sp.get(k);
       if (el && v && [...el.options].some(o => o.value === v)) el.value = v;
     });
+    // the X-ray can hand over the finding that prompted the brief; it fills the box only if it's empty
+    const from = sp.get('xray');
+    if (from && form.elements.details && !form.elements.details.value) form.elements.details.value = 'From the Account X-ray: ' + from.slice(0, 200) + '. ';
     if (optSel && want && [...optSel.options].some(o => o.value === want)) {
       optSel.value = want;
       const picked = document.getElementById('picked');

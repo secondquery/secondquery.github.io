@@ -1,6 +1,6 @@
 ---
 title: Ads in AI Mode are coming to the UK. Here's what to check first
-description: Google plans to bring ads in AI Mode to the UK this quarter. There's nothing to opt into, so the useful work is checking how your existing campaigns will behave.
+description: Google plans to bring ads in AI Mode to the UK this quarter. There's nothing to opt into, so the useful work is checking how your campaigns will behave.
 date: 2026-11-20
 tags: AI Mode, UK, Search
 query: ads in ai mode uk

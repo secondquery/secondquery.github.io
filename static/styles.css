@@ -855,3 +855,13 @@ form.brieform{background:var(--surface);border:1.5px solid var(--rule);border-ra
 .rules dt{font-weight:600}
 .rules dd{margin:4px 0 0;color:var(--quiet)}
 @media (max-width:720px){.inclcols,.rules{grid-template-columns:minmax(0,1fr)}}
+
+/* touch targets of at least 44px on phones */
+@media (max-width:720px){
+  .offcol .offer h3 a,.offcol header a{display:inline-flex;align-items:center;min-height:44px}
+  fieldset.field label{display:flex;align-items:center;gap:10px;min-height:44px}
+  fieldset.field input[type=checkbox]{width:22px;height:22px;flex:none}
+  .prompt .linkish,[data-copy]{min-height:44px;min-width:44px}
+  input[type=range]{height:44px}
+  .brand{min-height:44px;display:inline-flex;align-items:center}
+}

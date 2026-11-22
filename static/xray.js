@@ -876,6 +876,31 @@
     const text = ['Second Query Account X-ray' + (state.sample ? ' (sample data)' : ''), period ? 'Period: ' + period : '', curNote, lead, tiles.map(t => `${t[0]}: ${t[1]}`).join(' | '), '', 'What caught our attention:', ...picks.map((p, i) => `${i + 1}. ${p.head} (${(p.metrics || []).join('; ')}). ${p.text}`)].filter(x => x !== null).join('\n');
     state.summary = text;
     $('#xr-talk').href = 'mailto:sam@secondquery.com?subject=' + encodeURIComponent('Account X-ray results') + '&body=' + encodeURIComponent(text + '\n\nMy question for Sam (edit this line): ');
+    // point the next step at the service that answers the top finding, and carry that finding into the brief
+    const NEXT = {
+      brand: ['Is brand flattering the numbers?', 'A Focused Review on brand and Performance Max separates what paid search earns from what people searching for you would have done anyway.', 'focused-review', 'Ask about a Focused Review (£795)'],
+      budget: ['Where should the next pound go?', 'Deciding whether to move or add budget, and how much, is what a Decision Review answers, with a test and a stop rule.', 'decision-review', 'Ask about a Decision Review (£1,750)'],
+      efficiency: ['Worth a closer look before cutting anything', 'A Focused Review on bidding and budgets checks whether weaker campaigns are wasting money or doing a job the export can\'t see.', 'focused-review', 'Ask about a Focused Review (£795)'],
+      zero: ['Is that spend wasted, or just unrecorded?', 'A Focused Review on measurement or search terms tells the two apart before anything gets paused.', 'focused-review', 'Ask about a Focused Review (£795)'],
+      channel: ['What is Performance Max really adding?', 'A Focused Review on Performance Max looks at its channels, search terms and brand overlap.', 'focused-review', 'Ask about a Focused Review (£795)'],
+      concentration: ['One campaign is carrying the account', 'A one-hour Strategy consultation is usually enough to decide whether that is a strength or a risk.', 'consultation', 'Book a consultation (£295)'],
+      structure: ['Is the structure helping or hurting?', 'A Focused Review with a lighter whole-account check looks at structure, data volume and what bidding has to work with.', 'focused-review', 'Ask about a Focused Review (£795)'],
+      trend: ['Why did performance move?', 'A one-hour Strategy consultation is usually enough to work out what changed and whether to act.', 'consultation', 'Book a consultation (£295)'],
+      terms: ['What are you really paying for?', 'A Focused Review on search terms and keywords finds the negatives you are missing and the queries worth more budget.', 'focused-review', 'Ask about a Focused Review (£795)'],
+      terms2: ['What are you really paying for?', 'A Focused Review on search terms and keywords finds the negatives you are missing and the queries worth more budget.', 'focused-review', 'Ask about a Focused Review (£795)']
+    };
+    const top = picks[0], nx = top && NEXT[top.family];
+    const dflt = state.nextDefault || (state.nextDefault = ['#xr-next-h', '#xr-next-p', '#xr-next', '#xr-next-team'].map(sel => [sel, $(sel).textContent, $(sel).getAttribute('href')]));
+    dflt.forEach(([sel, t, h]) => { $(sel).textContent = t; if (h) $(sel).setAttribute('href', h); });
+    if (nx && !state.sample) {
+      $('#xr-next-h').textContent = nx[0];
+      $('#xr-next-p').textContent = nx[1] + ' The X-ray only sees what is in your file; a review looks at the decisions behind it.';
+      $('#xr-next').textContent = nx[3];
+      $('#xr-next').href = '/contact/?' + new URLSearchParams({ option: nx[2], xray: top.head.replace(/\.$/, '') });
+      const team = { 'decision-review': 'second-opinion', 'focused-review': 'second-opinion', consultation: 'expert-session' }[nx[2]];
+      $('#xr-next-team').href = '/contact/?' + new URLSearchParams({ option: team, xray: top.head.replace(/\.$/, '') });
+      $('#xr-next-team').textContent = team === 'expert-session' ? 'In-house PPC team? An Expert session (£295) covers one problem like this' : 'In-house PPC team with a plan already? Get a Strategy second opinion (£795)';
+    }
     document.dispatchEvent(new CustomEvent('xray:ready'));
     out.hidden = false;
     reset.hidden = false;
