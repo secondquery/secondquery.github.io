@@ -865,3 +865,6 @@ form.brieform{background:var(--surface);border:1.5px solid var(--rule);border-ra
   input[type=range]{height:44px}
   .brand{min-height:44px;display:inline-flex;align-items:center}
 }
+
+.tplcta{margin-top:24px}
+.tplcta .bookhint{margin-top:10px}

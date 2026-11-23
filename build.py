@@ -21,6 +21,9 @@ EMAIL = "sam@secondquery.com"
 # Self-serve booking for the £295 sessions. Empty = the buttons open the brief form, as now.
 # Paste a Google Calendar appointment schedule link (or a Cal.com link) to switch every £295 button to "Pick a time".
 BOOKING = {"consultation": "", "expert-session": ""}
+# Free Data Studio report template for PPC teams. Empty = the page shows "link coming soon" and stays out of the footer.
+# Paste the report's view link once it's shared as "Anyone with the link can view".
+REPORT_TEMPLATE = "https://datastudio.google.com/reporting/d07f73b7-3666-4188-9bbe-470774305e8c"
 BRAND = "Second Query"
 INDEXNOW_KEY = "d325655dfe07893a98583443d7d61935"  # public by design: proves to Bing/IndexNow that this site owns its pings
 
@@ -90,6 +93,7 @@ def layout(title, description, path, body, nav_key="", extra_head="", seo_title=
     nav_links = "".join(
         f'<a href="{href}"{" aria-current=page" if key == nav_key else ""}>{label}</a>' for key, href, label in NAV)
     year = dt.date.today().year
+    tpl_link = '<li><a href="/google-ads-report-template/">Report template</a></li>' if REPORT_TEMPLATE else ''
     org = {
         "@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#business", "name": BRAND,
         "url": SITE + "/", "email": EMAIL, "areaServed": {"@type": "Country", "name": "United Kingdom"},
@@ -160,7 +164,7 @@ def layout(title, description, path, body, nav_key="", extra_head="", seo_title=
       </div>
       <div><h4>For businesses</h4><ul><li><a href="/services/#consultation">Strategy consultation</a></li><li><a href="/services/#focused">Focused Review</a></li><li><a href="/services/#review">Decision Review</a></li><li><a href="/services/#advisory">Strategic advisory</a></li><li><a href="/google-ads-audit/">Google Ads audit</a></li><li><a href="/google-ads-agency-review/">Agency review</a></li><li><a href="/microsoft-advertising/">Microsoft Ads review</a></li></ul></div>
       <div><h4>For PPC teams</h4><ul><li><a href="/ppc-teams/#expert-session">Expert session</a></li><li><a href="/ppc-teams/#second-opinion">Strategy second opinion</a></li><li><a href="/ppc-teams/#workshop">Team workshop</a></li><li><a href="/ppc-teams/#team-advisory">Team advisory</a></li></ul></div>
-      <div><h4>Free tools</h4><ul><li><a href="/tools/">Account X-ray</a></li><li><a href="/google-ads-scripts/">Google Ads scripts</a></li><li><a href="/tools/#learning-clock">Learning clock</a></li><li><a href="/insights/">Insights</a></li></ul></div>
+      <div><h4>Free tools</h4><ul><li><a href="/tools/">Account X-ray</a></li><li><a href="/google-ads-scripts/">Google Ads scripts</a></li>{tpl_link}<li><a href="/tools/#learning-clock">Learning clock</a></li><li><a href="/insights/">Insights</a></li></ul></div>
       <div><h4>Second Query</h4><ul><li><a href="/approach/">How I work</a></li><li><a href="/case-notes/">Case notes</a></li><li><a href="/sample-decision-review/">Sample review</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy notice</a></li></ul></div>
     </div>
     <div class="legal"><span>&copy; {year} Second Query, the trading name of Sam Hitchmough.</span><span>Cookies only with your consent. <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></span></div>
@@ -179,6 +183,13 @@ def book_button(kind, label):
         return (f'<a class="btn" href="{html.escape(url)}" target="_blank" rel="noopener" data-book="{kind}">Pick a time</a>'
                 f'<p class="bookhint">Choose a slot in my calendar. You\'ll get the invoice and a short questionnaire straight after booking.</p>')
     return f'<a class="btn" href="/contact/?option={kind}">{label}</a>'
+
+
+def template_button(label):
+    if REPORT_TEMPLATE:
+        return (f'<a class="btn pink" href="{html.escape(REPORT_TEMPLATE)}" target="_blank" rel="noopener" data-template="1">{label}</a>'
+                '<p class="bookhint">Opens in Data Studio. Free, no sign-up.</p>')
+    return '<p class="bookhint">The template link is being set up. <a href="/contact/?option=template">Ask me for it</a> and I\'ll send it over.</p>'
 
 
 def fmt_date(d):
@@ -267,6 +278,7 @@ def build():
         body = (body.replace("{{latest_posts}}", latest).replace("{{all_posts}}", all_cards)
                 .replace("{{filters}}", filters).replace("{{email}}", EMAIL))
         body = re.sub(r"\{\{query:(.+?)\}\}", lambda m: query_bar(m.group(1)), body)
+        body = re.sub(r"\{\{template:(.+?)\}\}", lambda m: template_button(m.group(1)), body)
         body = re.sub(r"\{\{book:([\w-]+)\|(.+?)\}\}", lambda m: book_button(m.group(1), m.group(2)), body)
         body = re.sub(r"\{\{code:([\w./-]+)\}\}", lambda m: '<pre class="code" id="code-' + Path(m.group(1)).stem + '"><code>' +
                       html.escape((ROOT / m.group(1)).read_text(encoding="utf-8")) + '</code></pre>', body)

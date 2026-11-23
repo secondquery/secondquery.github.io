@@ -48,6 +48,7 @@
   const track = (name, params) => { if (tagLoaded && GA4_ID) gtag('event', name, Object.assign({ send_to: GA4_ID }, params || {})); };
   window.sqTrack = track;
   document.addEventListener('click', e => { const a = e.target.closest('a[data-book]'); if (a) track('book_click', { session: a.dataset.book }); });
+  document.addEventListener('click', e => { if (e.target.closest('a[data-template]')) track('template_open', { template: 'google-ads-report' }); });
   const clearAdCookies = () => {
     document.cookie.split(';').map(c => c.trim().split('=')[0]).filter(n => /^(_gcl_|_ga|_uet)/.test(n)).forEach(n => {
       document.cookie = n + '=; Max-Age=0; path=/';

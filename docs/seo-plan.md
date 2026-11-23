@@ -31,6 +31,7 @@ Rank as high as possible in Google and Bing (UK) for generic searches by two aud
 | `/sample-decision-review/` | google ads review example | ppc audit report example |
 | `/case-notes/` | google ads case study | ppc case study uk |
 | `/tools/` | free google ads audit tool | google ads account checker, google ads health check |
+| `/google-ads-report-template/` | google ads looker studio template | google ads data studio template, ppc report template, google ads monthly report template |
 | `/approach/` | how an independent google ads review works | |
 | `/about/` | sam hitchmough | second query |
 | `/insights/` | google ads news uk | google ads updates |
@@ -63,3 +64,4 @@ Add new ideas to the end when research shows real demand and a gap in what curre
 
 - 2026-11-21: Foundations set up: search-friendly titles and descriptions, Organisation, WebSite, Breadcrumb, FAQ, Person and BlogPosting structured data, share image, IndexNow pings to Bing after each deploy, cookie-free Cloudflare analytics. New pages: `/google-ads-audit/` and `/google-ads-agency-review/`.
 - 2026-11-21: Plan widened to in-house PPC teams (goal, keyword map and backlog). New pages added outside the weekly task: `/sample-decision-review/` (illustrative), `/case-notes/` (anonymised, approved by Sam) and `/microsoft-advertising/`.
+- 2026-11-22: `/google-ads-report-template/` built (free Data Studio template: weekly pulse + leadership summary). Staged: goes live, with its footer link, once Sam approves sharing the report and `REPORT_TEMPLATE` in build.py is set.
