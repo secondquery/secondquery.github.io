@@ -4,10 +4,11 @@ Source for [secondquery.com](https://secondquery.com), the website of Second Que
 
 ## How it works
 
-- `src/pages/*.html` are the site pages. Each starts with a small front-matter block (title, description, path, nav).
+- `src/pages/*.html` are the site pages. Each starts with a small front-matter block (title, description, path, nav, reviewed). `reviewed` is the date the page was last checked or changed: it sets the sitemap `lastmod`, and pages that include `{{byline}}` show it as "Last reviewed" with an author line.
 - `content/posts/*.md` are the Insights posts, one Markdown file per post, named `YYYY-MM-DD-slug.md`.
 - `static/` holds the stylesheet, script and favicon.
-- `build.py` turns all of that into a static site in `_site/` (pages, posts, RSS feed, sitemap).
+- `build.py` turns all of that into a static site in `_site/` (pages, posts, RSS feed, sitemap, robots.txt).
+- `docs/seo-plan.md` and `docs/geo-plan.md` are the working plans for search and AI answers.
 - `.github/workflows/pages.yml` builds and deploys to GitHub Pages on every push to `main`.
 
 Build locally:
@@ -35,4 +36,4 @@ sources:
 Body in Markdown.
 ```
 
-Add `draft: true` to keep a post out of the build. See `docs/weekly-post-guide.md` for the voice and rules used for the weekly notes.
+Add `draft: true` to keep a post out of the build, and `updated: YYYY-MM-DD` when you add a dated update to an existing post. See `docs/weekly-post-guide.md` for the voice and rules used for the weekly notes.

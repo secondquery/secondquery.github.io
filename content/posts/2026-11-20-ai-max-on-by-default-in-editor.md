@@ -8,8 +8,13 @@ sources:
   - [Google Ads Editor version 2.14 (Google Ads Editor Help)](https://support.google.com/google-ads/editor/answer/18835571)
   - [Unlock next-level performance with AI Max for Search campaigns (Google)](https://blog.google/products/ads-commerce/google-ai-max-for-search-campaigns/)
   - [AI Max explained (PPC Land)](https://ppc.land/ai-max/)
+  - [About reporting in AI Max for Search campaigns (Google Ads Help, read 25 November 2026)](https://support.google.com/google-ads/answer/16470459?hl=en-GB)
+  - [Google Ads adds search terms and ad combinations report for AI Max (Search Engine Land)](https://searchengineland.com/google-ads-adds-search-terms-and-ad-combinations-report-for-ai-max-495476)
 seo_title: AI Max Is Now On by Default in Google Ads Editor | Second Query
+updated: 2026-11-25
 ---
+**Update, 25 November 2026:** two things worth knowing since this note went out. Google's help page on AI Max reporting now lists a "Search terms and ad combinations" view in the search terms report, which Search Engine Land describes as showing each matched search term alongside the headlines, descriptions and landing page that served. The same page says Dynamic Search Ads campaigns will be upgraded to AI Max automatically from February 2027. If you run DSA, that's a decision with a deadline: test AI Max on those campaigns before February, so you choose the settings rather than inherit them.
+
 Google's release notes for Google Ads Editor 2.14 include one line that's easy to miss: AI Max, text asset automation and Final URL expansion are now activated by default when you create new Search campaigns.
 
 If your team builds campaigns in Editor, which most larger accounts do, every new Search campaign will now arrive with AI Max switched on unless someone changes it before posting.

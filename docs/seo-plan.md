@@ -17,6 +17,8 @@ Rank as high as possible in Google and Bing (UK) for generic searches by two aud
 - UK English, plain and direct, no em dashes. Match the voice of the existing pages.
 - One primary query per page (see the map). If a new page would compete with an existing one, improve the existing page instead.
 - No link buying, link exchanges or automated outreach. Off-site ideas go to Sam as suggestions.
+- When a page changes, set `reviewed:` in its front matter to that day's date. It drives the sitemap `lastmod` and, on pages that include `{{byline}}`, the visible author and "Last reviewed" line. Don't bump it without a real check or change.
+- GEO work (AI answers and citations) is planned in `docs/geo-plan.md`; its rules apply alongside these.
 
 ## Keyword map
 
@@ -27,6 +29,7 @@ Rank as high as possible in Google and Bing (UK) for generic searches by two aud
 | `/google-ads-audit/` | google ads audit | ppc audit uk, google ads account audit, independent google ads audit |
 | `/google-ads-agency-review/` | is my google ads agency doing a good job | google ads agency review, how to evaluate a ppc agency |
 | `/ppc-teams/` | google ads consultant for in-house teams | ppc second opinion, google ads training for teams, ppc mentor |
+| `/fractional-head-of-ppc/` | fractional head of ppc | fractional ppc director uk, part-time head of paid search, interim head of ppc |
 | `/microsoft-advertising/` | microsoft ads consultant uk | bing ads consultant, microsoft advertising audit |
 | `/sample-decision-review/` | google ads review example | ppc audit report example |
 | `/case-notes/` | google ads case study | ppc case study uk |
@@ -41,27 +44,32 @@ Rank as high as possible in Google and Bing (UK) for generic searches by two aud
 Build one per run, or substantially improve an existing page if that's the better use of the run.
 
 1. `/performance-max-audit/` - performance max audit; is performance max taking credit for brand; performance max search terms. Serves both audiences.
-2. `/fractional-head-of-ppc/` - fractional head of ppc; ppc mentor for in-house team; senior paid search support. For in-house teams; ties to Team advisory.
-3. `/bringing-ppc-in-house/` - bringing ppc in-house; in-house vs agency google ads. A practical guide with a checklist. Serves both audiences.
-4. `/google-ads-test-plan/` - google ads testing framework; google ads experiment plan. For in-house teams, with a copyable test-plan template (linkable asset) and a link to the Strategy second opinion.
-5. Improve `/microsoft-advertising/` rather than building a separate consultant page: microsoft advertising consultant uk; bing ads consultant.
-6. `/google-ads-for-small-business/` - google ads help for small business uk. Ties to the £295 consultation and Focused Review.
-7. `/should-you-bid-on-your-brand/` - should I bid on my own brand name in google ads. Include a small interactive estimate.
-8. `/google-ads-budget/` - how much should I spend on google ads; where should extra budget go.
-9. `/ppc-agency-pitch/` - how to run a ppc agency pitch; ppc agency rfp questions. A shareable question list (linkable asset).
-10. `/smart-bidding-learning-period/` - google ads learning period; how long does smart bidding take to learn. Link the learning clock.
+2. `/bringing-ppc-in-house/` - bringing ppc in-house; in-house vs agency google ads. A practical guide with a checklist. Serves both audiences.
+3. `/google-ads-test-plan/` - google ads testing framework; google ads experiment plan. For in-house teams, with a copyable test-plan template (linkable asset) and a link to the Strategy second opinion.
+4. Improve `/microsoft-advertising/` rather than building a separate consultant page: microsoft advertising consultant uk; bing ads consultant.
+5. `/google-ads-for-small-business/` - google ads help for small business uk. Ties to the £295 consultation and Focused Review.
+6. `/should-you-bid-on-your-brand/` - should I bid on my own brand name in google ads. Include a small interactive estimate.
+7. `/google-ads-budget/` - how much should I spend on google ads; where should extra budget go.
+8. `/ppc-agency-pitch/` - how to run a ppc agency pitch; ppc agency rfp questions. A shareable question list (linkable asset).
+9. `/smart-bidding-learning-period/` - google ads learning period; how long does smart bidding take to learn. Link the learning clock.
+10. `/google-ads-plan-for-leadership/` - how to present a google ads plan or budget case to leadership. For in-house teams; the current results are thin and dated (2026-11-25 research). Ties to the Strategy second opinion and GEO prompt 15.
+11. Insights post idea: Dynamic Search Ads campaigns are upgraded to AI Max automatically from February 2027 (Google Ads Help, read 2026-11-25). What in-house teams should test before then.
 
 Add new ideas to the end when research shows real demand and a gap in what currently ranks.
+
+Built: `/fractional-head-of-ppc/` (2026-11-25).
 
 ## Off-site ideas for Sam (he decides and acts)
 
 - LinkedIn: share each Insights post in his own words.
 - Pitch short expert comments or guest pieces to UK marketing and PPC titles.
 - Podcasts and webinars on paid search for UK marketing leaders.
-- A profile on relevant consultant directories where listing is free and honest.
+- A profile on relevant consultant directories where listing is free and honest. Clutch appears for several target prompts.
+- Answer in-house PPC questions on Reddit (r/PPC) or LinkedIn in his own name, within each community's self-promotion rules.
 
 ## Log
 
 - 2026-11-21: Foundations set up: search-friendly titles and descriptions, Organisation, WebSite, Breadcrumb, FAQ, Person and BlogPosting structured data, share image, IndexNow pings to Bing after each deploy, cookie-free Cloudflare analytics. New pages: `/google-ads-audit/` and `/google-ads-agency-review/`.
 - 2026-11-21: Plan widened to in-house PPC teams (goal, keyword map and backlog). New pages added outside the weekly task: `/sample-decision-review/` (illustrative), `/case-notes/` (anonymised, approved by Sam) and `/microsoft-advertising/`.
 - 2026-11-22: `/google-ads-report-template/` built (free Data Studio template: weekly pulse + leadership summary). Staged: goes live, with its footer link, once Sam approves sharing the report and `REPORT_TEMPLATE` in build.py is set.
+- 2026-11-25: Built `/fractional-head-of-ppc/` (for in-house teams; the UK results are mostly job ads and three thin provider pages) with an answer-first definition, a four-way comparison table, set-up steps from Google Ads Help and GOV.UK, and PAA. Linked it from `/ppc-teams/`, the homepage FAQ and the footer. Answer-first "What is" and "Is it worth it" blocks on `/google-ads-audit/`. Author and "Last reviewed" line on five pages. Sitemap `lastmod` now comes from a `reviewed:` date instead of the build date. Dated update on the AI Max post (new search terms and ad combinations view; DSA upgrades to AI Max from February 2027). Data: GSC 13 impressions and 0 clicks in the site's first days, Bing none yet, Ahrefs on the Free plan (DR 0).

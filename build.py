@@ -25,6 +25,12 @@ BOOKING = {"consultation": "", "expert-session": ""}
 # Paste the report's view link once it's shared as "Anyone with the link can view".
 REPORT_TEMPLATE = "https://datastudio.google.com/reporting/d07f73b7-3666-4188-9bbe-470774305e8c"
 BRAND = "Second Query"
+PERSON_ID = SITE + "/about/#sam"
+# Public profiles Sam has confirmed are his (listed in docs/geo-plan.md). Used as schema.org sameAs. Empty = none confirmed yet.
+SAME_AS = []
+# Crawlers named in robots.txt so the access policy is explicit. All are allowed; see docs/geo-plan.md before changing.
+ALLOWED_BOTS = ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot",
+                "Claude-SearchBot", "ClaudeBot", "Claude-User", "Google-Extended"]
 INDEXNOW_KEY = "d325655dfe07893a98583443d7d61935"  # public by design: proves to Bing/IndexNow that this site owns its pings
 
 SEARCH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>'
@@ -78,11 +84,41 @@ def breadcrumb_schema(path, title):
     return f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items})}</script>'
 
 
+def person_ref():
+    return {"@type": "Person", "@id": PERSON_ID, "name": "Sam Hitchmough", "url": SITE + "/about/"}
+
+
 def person_schema():
-    p = {"@context": "https://schema.org", "@type": "Person", "name": "Sam Hitchmough", "jobTitle": "Founder, Second Query",
-         "worksFor": {"@id": SITE + "/#business"}, "url": SITE + "/about/",
-         "knowsAbout": ["Google Ads", "Microsoft Advertising", "Paid search strategy", "Performance Max", "Smart Bidding"]}
+    p = {"@context": "https://schema.org", "@type": "Person", "@id": PERSON_ID, "name": "Sam Hitchmough", "jobTitle": "Founder, Second Query",
+         "description": "Independent paid search adviser. Advises UK businesses and in-house PPC teams on Google Ads and Microsoft Advertising strategy, without managing accounts.",
+         "worksFor": {"@id": SITE + "/#business"}, "url": SITE + "/about/", "email": EMAIL,
+         "knowsAbout": ["Google Ads", "Microsoft Advertising", "Paid search strategy", "Performance Max", "Smart Bidding", "In-house PPC teams"]}
+    if SAME_AS:
+        p["sameAs"] = SAME_AS
     return f'<script type="application/ld+json">{json.dumps(p)}</script>'
+
+
+def parse_date(value):
+    try:
+        return dt.date.fromisoformat(value) if value else None
+    except ValueError:
+        return None
+
+
+def byline(reviewed):
+    when = (f' · Last reviewed <time datetime="{reviewed.isoformat()}">{fmt_date(reviewed)}</time>' if reviewed else "")
+    return f'<p class="byline">By <a href="/about/">Sam Hitchmough</a>, founder of Second Query{when}</p>'
+
+
+def webpage_schema(path, title, description, reviewed):
+    """WebPage data for pages with a visible author line, matching what the reader sees."""
+    data = {"@context": "https://schema.org", "@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": title,
+            "description": description, "inLanguage": "en-GB", "author": person_ref(),
+            "publisher": {"@id": SITE + "/#business"}, "isPartOf": {"@type": "WebSite", "url": SITE + "/"}}
+    if reviewed:
+        data["dateModified"] = reviewed.isoformat()
+        data["lastReviewed"] = reviewed.isoformat()
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>'
 
 
 def layout(title, description, path, body, nav_key="", extra_head="", seo_title=""):
@@ -100,7 +136,7 @@ def layout(title, description, path, body, nav_key="", extra_head="", seo_title=
         "logo": SITE + "/static/email-logo.png", "image": SITE + "/static/og-image.png",
         "description": "Independent, senior Google Ads and Microsoft Advertising advice for UK businesses and in-house PPC teams: account reviews, second opinions, workshops and advisory, without account management.",
         "knowsAbout": ["Google Ads", "Microsoft Advertising", "Pay-per-click advertising", "Performance Max", "Smart Bidding", "Paid search strategy"],
-        "founder": {"@type": "Person", "name": "Sam Hitchmough", "jobTitle": "Founder", "url": SITE + "/about/"}, "slogan": "A second opinion before your next big Google Ads decision",
+        "founder": {"@type": "Person", "@id": PERSON_ID, "name": "Sam Hitchmough", "jobTitle": "Founder", "url": SITE + "/about/"}, "slogan": "A second opinion before your next big Google Ads decision",
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Paid search advisory services", "itemListElement": [
             {"@type": "Offer", "name": "Strategy consultation", "price": "295", "priceCurrency": "GBP", "url": SITE + "/services/#consultation"},
             {"@type": "Offer", "name": "Focused Review", "price": "795", "priceCurrency": "GBP", "url": SITE + "/services/#focused"},
@@ -163,7 +199,7 @@ def layout(title, description, path, body, nav_key="", extra_head="", seo_title=
         <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
       </div>
       <div><h4>For businesses</h4><ul><li><a href="/services/#consultation">Strategy consultation</a></li><li><a href="/services/#focused">Focused Review</a></li><li><a href="/services/#review">Decision Review</a></li><li><a href="/services/#advisory">Strategic advisory</a></li><li><a href="/google-ads-audit/">Google Ads audit</a></li><li><a href="/google-ads-agency-review/">Agency review</a></li><li><a href="/microsoft-advertising/">Microsoft Ads review</a></li></ul></div>
-      <div><h4>For PPC teams</h4><ul><li><a href="/ppc-teams/#expert-session">Expert session</a></li><li><a href="/ppc-teams/#second-opinion">Strategy second opinion</a></li><li><a href="/ppc-teams/#workshop">Team workshop</a></li><li><a href="/ppc-teams/#team-advisory">Team advisory</a></li></ul></div>
+      <div><h4>For PPC teams</h4><ul><li><a href="/ppc-teams/#expert-session">Expert session</a></li><li><a href="/ppc-teams/#second-opinion">Strategy second opinion</a></li><li><a href="/ppc-teams/#workshop">Team workshop</a></li><li><a href="/ppc-teams/#team-advisory">Team advisory</a></li><li><a href="/fractional-head-of-ppc/">Fractional head of PPC</a></li></ul></div>
       <div><h4>Free tools</h4><ul><li><a href="/tools/">Account X-ray</a></li><li><a href="/google-ads-scripts/">Google Ads scripts</a></li>{tpl_link}<li><a href="/tools/#learning-clock">Learning clock</a></li><li><a href="/insights/">Insights</a></li></ul></div>
       <div><h4>Second Query</h4><ul><li><a href="/approach/">How I work</a></li><li><a href="/case-notes/">Case notes</a></li><li><a href="/sample-decision-review/">Sample review</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy notice</a></li></ul></div>
     </div>
@@ -283,11 +319,20 @@ def build():
         body = re.sub(r"\{\{code:([\w./-]+)\}\}", lambda m: '<pre class="code" id="code-' + Path(m.group(1)).stem + '"><code>' +
                       html.escape((ROOT / m.group(1)).read_text(encoding="utf-8")) + '</code></pre>', body)
         path = meta["path"]
+        # "reviewed" is the date the page was last checked or changed: it drives the visible "Last reviewed" line and sitemap lastmod
+        reviewed = parse_date(meta.get("reviewed"))
+        extra = person_schema() if path == "/about/" else ""
+        if "{{byline}}" in body:
+            body = body.replace("{{byline}}", byline(reviewed))
+            extra += webpage_schema(path, meta["title"], meta["description"], reviewed)
         write(path if path != "/404.html" else "404.html",
               layout(meta["title"], meta["description"], path if path != "/404.html" else "/404", body, meta.get("nav", ""),
-                     person_schema() if path == "/about/" else "", meta.get("seo_title", "")))
+                     extra, meta.get("seo_title", "")))
         if path != "/404.html":
-            urls.append((path, dt.date.today()))
+            lastmod = reviewed or dt.date.today()
+            if path in ("/", "/insights/") and posts:  # these pages list the latest posts
+                lastmod = max([lastmod] + [p["updated"] or p["date"] for p in posts])
+            urls.append((path, lastmod))
 
     for i, p in enumerate(posts):
         newer = posts[i - 1] if i > 0 else None
@@ -301,7 +346,7 @@ def build():
   {query_bar(p["query"])}
   <div class="chips" style="margin-top:28px">{chips}</div>
   <h1 style="max-width:22em">{html.escape(p["title"])}</h1>
-  <p class="meta">{fmt_date(p["date"])} · {p["minutes"]} min read · Sam Hitchmough</p>
+  <p class="meta">{fmt_date(p["date"])}{(" · Updated " + fmt_date(p["updated"])) if p["updated"] else ""} · {p["minutes"]} min read · <a href="/about/">Sam Hitchmough</a></p>
 </div>
 <div class="wrap band" style="padding-top:20px">
   <div class="post-layout">
@@ -317,7 +362,7 @@ def build():
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["description"],
               "datePublished": p["date"].isoformat(),
               "dateModified": (p.get("updated") or p["date"]).isoformat(), "image": SITE + "/static/og-image.png", "inLanguage": "en-GB",
-              "author": {"@type": "Person", "name": "Sam Hitchmough", "url": SITE + "/about/"},
+              "author": person_ref(),
               "publisher": {"@id": SITE + "/#business"}, "mainEntityOfPage": f'{SITE}/insights/{p["slug"]}/'}
         write(f'/insights/{p["slug"]}/', layout(p["title"], p["description"], f'/insights/{p["slug"]}/', article, "insights",
                                                  f'<script type="application/ld+json">{json.dumps(ld)}</script>', p["seo_title"]))
@@ -332,7 +377,11 @@ def build():
 <description>Notes on Google Ads and paid search decisions from Sam Hitchmough.</description><language>en-gb</language>{items}</channel></rss>""", encoding="utf-8")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
                                      "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d.isoformat()}</lastmod></url>" for u, d in urls) + "</urlset>", encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    bots = "".join(f"User-agent: {b}\n" for b in ALLOWED_BOTS)
+    (OUT / "robots.txt").write_text(
+        "# Every crawler may read the whole site.\nUser-agent: *\nAllow: /\n\n"
+        "# Search engines and AI search and assistant crawlers, named so the policy is explicit.\n"
+        f"{bots}Allow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     (OUT / "CNAME").write_text("secondquery.com\n", encoding="utf-8")
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
