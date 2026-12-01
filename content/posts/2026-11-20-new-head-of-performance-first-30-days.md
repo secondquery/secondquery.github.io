@@ -4,7 +4,13 @@ description: Six questions that tell a new performance leader most of what they 
 date: 2026-11-20
 tags: Leadership, Measurement
 query: new head of performance first 90 days google ads
+sources:
+  - [About Smart Bidding learning (Google Ads Help, read 1 December 2026)](https://support.google.com/google-ads/answer/13020501)
+  - [Tips on measuring Smart Bidding performance (Google Ads Help, read 1 December 2026)](https://support.google.com/google-ads/answer/6268633)
+updated: 2026-12-01
 ---
+**Update, 1 December 2026:** Google's help page on Smart Bidding learning, as read today, says budget and target changes don't trigger the "Learning" status. A new bid strategy, a change in its make-up or a significant change of conversion goal still does, and Google suggests giving a bid strategy one to two conversion cycles to settle after a significant change.
+
 Starting a new performance role is a strange mix of pressure and blindness. Everyone wants to know your plan, and you've inherited an account you didn't build, run by people you've just met, measured in ways you haven't checked yet.
 
 The temptation is to change things quickly to show momentum. In Google Ads, that's usually a mistake. Changes reset learning, muddy the baseline and make it harder to tell whether you inherited a problem or created one.

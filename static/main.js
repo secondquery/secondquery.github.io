@@ -411,25 +411,30 @@
     }
   }
 
-  /* the learning clock */
+  /* the learning clock: Google's "About Smart Bidding learning" (reviewed 1 December 2026) says to judge
+     performance over 2 conversion cycles or 2 weeks, whichever is longer, and that it typically
+     converges within 1 to 2 conversion cycles. The "Learning" label itself never lasts more than 7 days. */
   document.querySelectorAll('.lclock').forEach(w => {
     const rate = w.querySelector('.lc-rate'), lag = w.querySelector('.lc-lag');
     const rateOut = w.querySelector('.lc-rate-out'), lagOut = w.querySelector('.lc-lag-out');
     const dots = w.querySelector('.lcdots'), res = w.querySelector('.lcresult');
-    dots.innerHTML = '<i></i>'.repeat(50);
+    const maxDays = 2 * Number(lag.max || 30);
+    dots.innerHTML = '<i></i>'.repeat(Math.max(14, maxDays));
     const ds = [...dots.children];
-    const fmt = d => d < 1 ? 'under a day' : d < 14 ? `${Math.ceil(d)} day${Math.ceil(d) === 1 ? '' : 's'}` : d < 120 ? `about ${Math.round(d / 7)} weeks` : `about ${Math.round(d / 30)} months`;
+    const days = d => `${d} day${d === 1 ? '' : 's'}`;
     const draw = () => {
       const r = Number(rate.value), l = Number(lag.value);
       rateOut.textContent = r; lagOut.textContent = l;
-      const progress = Math.min(50, r);
-      ds.forEach((d, i) => d.classList.toggle('on', i < progress));
-      const to50 = (50 / r) * 7, lags = 3 * l;
-      let msg = `In the first 7 days you'd expect about <b>${r}</b> conversion${r === 1 ? '' : 's'}${r >= 50 ? ', already past the ~50 mark (the dots show progress towards 50)' : ' (the dots show progress towards ~50)'}.` +
-        `<span class="lcline"><b>Days to reach ~50 conversions:</b> ${fmt(to50)}.</span>` +
-        `<span class="lcline"><b>Three conversion lags:</b> ${fmt(lags)}. Clicks inside that window may still convert, so recent days look worse than they are.</span>` +
-        `<span class="lcline">Both are rules of thumb for when a read becomes fair, not a required wait. The Learning label itself clears within 7 days.</span>`;
-      if (to50 > 90) msg += '<span class="lcline">At this volume, reaching ~50 takes months. Consider bidding to a higher-volume conversion that still predicts value, consolidating campaigns, or judging over a longer window with care.</span>';
+      const win = Math.max(14, 2 * l);
+      ds.forEach((d, i) => d.classList.toggle('on', i < win));
+      const conv = Math.round(r * win / 7);
+      const settle = l < 1 ? 'Conversions here come in on the day of the click, so that can be quick.' : `For you, that's about ${l} to ${days(2 * l)}.`;
+      let msg = `<b>Judge the change over at least ${days(win)}.</b> That's ${2 * l >= 14 ? `two conversion cycles of ${days(l)}` : 'two weeks, which here is longer than two conversion cycles'}. The dots show the window, one per day.` +
+        `<span class="lcline"><b>Conversions in that window:</b> about ${conv.toLocaleString('en-GB')}.</span>` +
+        `<span class="lcline"><b>Settling time:</b> Google says performance typically settles within one to two conversion cycles. ${settle}</span>` +
+        `<span class="lcline">${l >= 1 ? `Clicks from the last ${days(l)} may still convert, so recent days look worse than they are. ` : ''}These are rules of thumb for when a read becomes fair, not a required wait. The Learning label itself shows for 7 days at most.</span>`;
+      // 15 matches the Account X-ray's threshold for thin data (lowDataConversions in xray-rules.json)
+      if (conv < 15) msg += '<span class="lcline">That\'s not many conversions to judge on: one good or bad week can swing the read. Consider consolidating campaigns so each bid strategy has more to learn from, bidding to a higher-volume conversion that still predicts value, or judging over a longer window with care.</span>';
       res.innerHTML = msg;
     };
     rate.addEventListener('input', draw); lag.addEventListener('input', draw);

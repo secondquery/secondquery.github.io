@@ -1,7 +1,7 @@
 {
-  "reviewed": "2026-11-20",
-  "reviewedLabel": "20 November 2026",
-  "nextReview": "2026-12-01",
+  "reviewed": "2026-12-01",
+  "reviewedLabel": "1 December 2026",
+  "nextReview": "2027-01-01",
   "thresholds": {
     "lowDataConversions": 15
   },
@@ -11,7 +11,7 @@
       "title": "Channel comes from the campaign type, not the name",
       "how": "Where the export includes campaign type, that decides the channel. Names only suggest a likely purpose (brand, generic, competitor, dynamic), with a confidence level, and uncertain campaigns are left unclassified rather than guessed.",
       "sources": [
-        { "title": "Google Ads Help: About the channel performance report for Performance Max", "url": "https://support.google.com/google-ads/answer/16260130" }
+        { "title": "Google Ads Help: About the channel performance report", "url": "https://support.google.com/google-ads/answer/16260130" }
       ]
     },
     {

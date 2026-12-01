@@ -112,7 +112,7 @@
     date: { tests: ['day', 'date', 'week', 'month', 'quarter', 'gregorian date', 'time period', 'week (mon - sun)', 'week (sun - sat)', 'week (monday)'], label: 'Day / week (optional)', unlocks: 'spotting trends across the period' },
     term: { tests: ['search term', 'search query'], label: 'Search term' },
     currency: { tests: ['currency code', 'currency', 'account currency', 'currency code (account)', 'currencycode'], label: 'Currency code', unlocks: 'labelling money in the right currency' },
-    match: { tests: ['match type', 'search term match type', 'delivered match type', 'keyword match type', 'bid match type'], label: 'Match type', unlocks: 'showing how much spend runs on broad match' }
+    match: { tests: ['match type', 'search terms match type', 'search term match type', 'search terms match type (keywords)', 'delivered match type', 'keyword match type', 'bid match type'], label: 'Match type', unlocks: 'showing how much spend runs on broad match' }
   };
   const WANT = {
     campaigns: { required: ['campaign', 'cost', 'conv'], recommended: ['type', 'value', 'currency', 'lost', 'rank', 'share', 'impr', 'date'] },

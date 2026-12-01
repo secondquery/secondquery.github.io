@@ -1,6 +1,6 @@
 ---
 title: The "Learning" label now ends after seven days. The learning doesn't
-description: Google's Smart Bidding learning status now caps at seven days, but calibration can still take around 50 conversions or three conversion cycles.
+description: Google's Smart Bidding learning status now caps at seven days, but Google still advises judging a change over two conversion cycles or two weeks.
 date: 2026-11-20
 tags: Smart Bidding, Budgets
 query: smart bidding learning period how long
@@ -9,7 +9,10 @@ sources:
   - [About Smart Bidding learning (Google Ads Help)](https://support.google.com/google-ads/answer/13020501)
   - [Learning phase explained (PPC Land)](https://ppc.land/learning-phase/)
 seo_title: Smart Bidding Learning Now Ends After 7 Days | Second Query
+updated: 2026-12-01
 ---
+**Update, 1 December 2026:** Google's "About Smart Bidding learning" page, as read today, doesn't mention 50 conversion events or three conversion cycles. It says performance typically converges within one to two conversion cycles, and advises judging it over two conversion cycles or a two-week window, whichever is longer, allowing for conversion delay. It also says budget and target changes never trigger the "Learning" status, though it still advises against making several target changes within a single conversion cycle without a clear business need. The learning clock below now uses that guidance.
+
 In October, Google rewrote its help page on Smart Bidding learning. The old article was called "Duration of the learning period for campaigns and what affects it". It's now "About Smart Bidding learning", and the content changed with it.
 
 Two points matter for anyone making budget or target decisions.
