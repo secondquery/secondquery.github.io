@@ -6,9 +6,12 @@ tags: AI Mode, UK, Search
 query: ads in ai mode uk
 sources:
   - [Ads in AI Mode expand to new markets (Google, 28 October 2026)](https://blog.google/products/ads-commerce/ads-in-ai-mode-global/)
-  - [About ads in AI Overviews and AI Mode (Google Ads Help)](https://support.google.com/google-ads/answer/18826097)
+  - [About ads in AI-powered experiences in Google Search (Google Ads Help, read 2 December 2026)](https://support.google.com/google-ads/answer/18826097?hl=en)
   - [Google releases AI Mode in the UK (Search Engine Land, July 2025)](https://searchengineland.com/google-releases-ai-mode-in-the-uk-459611)
+updated: 2026-12-02
 ---
+**Update, 2 December 2026:** still no UK date. Google's help page, now titled "About ads in AI-powered experiences in Google Search", lists the markets where ads can show inside AI Overviews and AI Mode, and the United Kingdom isn't on the list yet. The page now says ads can also appear across follow-up questions in AI Mode, and that results are still reported in aggregate with your normal campaigns. The checklist below still stands. If Performance Max carries a lot of your spend, [these six checks](/performance-max-audit/) cover where brand exclusions and negatives apply.
+
 On 28 October, Google said it was scaling ads in AI Mode to ten more countries, and that it plans to add the United Kingdom, Brazil and Mexico in the fourth quarter of 2026. No exact date has been given for the UK, so treat it as "any week now" rather than a fixed launch.
 
 AI Mode itself isn't new here. It has been available to UK users since July 2025. What's changing is that sponsored results will start appearing inside it.
